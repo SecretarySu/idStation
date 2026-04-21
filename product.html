@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品详情 - 皮革制品精品店</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 商品详情页特有样式 */
+        .product-detail {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+        
+        .product-container {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+        
+        .product-images {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .main-image {
+            position: relative;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .thumbnail-images {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .thumbnail-item {
+            flex: 0 0 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .thumbnail-item:hover {
+            border-color: #8B4513;
+        }
+        
+        .thumbnail-item.active {
+            border-color: #8B4513;
+        }
+        
+        .thumbnail-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .product-brand {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .product-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #8B4513;
+            margin-bottom: 30px;
+        }
+        
+        .product-options {
+            margin-bottom: 40px;
+        }
+        
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.active {
+            border-color: #8B4513;
+        }
+        
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .size-option {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .size-option:hover {
+            border-color: #8B4513;
+            color: #8B4513;
+        }
+        
+        .size-option.active {
+            background-color: #8B4513;
+            color: #fff;
+            border-color: #8B4513;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-control label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .quantity-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f8f8f8;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-input input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: #8B4513;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart-btn:hover {
+            background-color: #6B340E;
+        }
+        
+        .buy-now-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .buy-now-btn:hover {
+            background-color: #111;
+        }
+        
+        .product-meta {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .meta-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .meta-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .product-description {
+            margin-bottom: 60px;
+        }
+        
+        .section-tabs {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .tab-button {
+            padding: 15px 0;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover {
+            color: #8B4513;
+        }
+        
+        .tab-button.active {
+            color: #8B4513;
+            border-bottom-color: #8B4513;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .description-content {
+            line-height: 1.8;
+            color: #666;
+        }
+        
+        .specifications-content {
+            line-height: 1.8;
+        }
+        
+        .spec-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .spec-label {
+            width: 150px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #666;
+        }
+        
+        .reviews-content {
+            line-height: 1.8;
+        }
+        
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        
+        .review-item:first-child {
+            padding-top: 0;
+        }
+        
+        .review-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .review-date {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .review-rating {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .review-comment {
+            color: #666;
+        }
+        
+        .related-products {
+            padding: 60px 0;
+            background-color: #f8f8f8;
+        }
+        
+        .related-products .products-grid {
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .product-images {
+                max-width: 100%;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .tab-buttons {
+                gap: 20px;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .spec-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .spec-label {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>LEATHER LUXURY</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索产品...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="#" class="user-icon"><i class="fas fa-user"></i> 账户</a>
+                        <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> 购物车</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <ul id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">皮革包包 <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="category.html?type=handbags">手提包</a>
+                            <a href="category.html?type=shoulder">单肩包</a>
+                            <a href="category.html?type=backpack">背包</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">女式皮革凉鞋 <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="category.html?type=sandals">凉鞋</a>
+                            <a href="category.html?type=boots">靴子</a>
+                            <a href="category.html?type=flats">平底鞋</a>
+                        </div>
+                    </li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 商品详情 -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-container">
+                <!-- 商品图片 -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20with%20gold%20hardware%20close%20up&image_size=landscape_4_3" alt="经典棕色皮革手提包" id="mainImage">
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail-item active" data-image="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20with%20gold%20hardware%20close%20up&image_size=landscape_4_3">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20with%20gold%20hardware%20close%20up&image_size=square" alt="缩略图1">
+                        </div>
+                        <div class="thumbnail-item" data-image="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20side%20view&image_size=landscape_4_3">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20side%20view&image_size=square" alt="缩略图2">
+                        </div>
+                        <div class="thumbnail-item" data-image="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20open%20view&image_size=landscape_4_3">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20open%20view&image_size=square" alt="缩略图3">
+                        </div>
+                        <div class="thumbnail-item" data-image="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20back%20view&image_size=landscape_4_3">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20in%20brown%20color%20back%20view&image_size=square" alt="缩略图4">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 商品信息 -->
+                <div class="product-info">
+                    <div class="product-brand">LEATHER LUXURY</div>
+                    <h1 class="product-title">经典棕色皮革手提包</h1>
+                    <div class="product-price">¥1,299</div>
+                    
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label>颜色</label>
+                            <div class="color-options">
+                                <div class="color-option active" style="background-color: #8B4513;"></div>
+                                <div class="color-option" style="background-color: #000;"></div>
+                                <div class="color-option" style="background-color: #D2B48C;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label>尺寸</label>
+                            <div class="size-options">
+                                <div class="size-option active">中号</div>
+                                <div class="size-option">大号</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-control">
+                        <label>数量</label>
+                        <div class="quantity-input">
+                            <button class="quantity-btn" id="decreaseBtn"><i class="fas fa-minus"></i></button>
+                            <input type="number" value="1" min="1" id="quantityInput">
+                            <button class="quantity-btn" id="increaseBtn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" id="addToCartBtn">加入购物车</button>
+                        <button class="buy-now-btn">立即购买</button>
+                    </div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">材质:</span>
+                            <span class="meta-value">优质真皮</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">产地:</span>
+                            <span class="meta-value">意大利</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">款式:</span>
+                            <span class="meta-value">手提包</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">库存:</span>
+                            <span class="meta-value">有现货</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品描述和规格 -->
+            <div class="product-description">
+                <div class="section-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="description">商品描述</button>
+                        <button class="tab-button" data-tab="specifications">规格参数</button>
+                        <button class="tab-button" data-tab="reviews">用户评价</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content active" id="description">
+                    <div class="description-content">
+                        <p>这款经典棕色皮革手提包采用优质意大利真皮制作，手感柔软，质感细腻。设计简约大方，适合日常通勤和正式场合使用。</p>
+                        <p>包包内部结构合理，设有多个隔层和口袋，方便收纳各种物品。金色金属配件增添了时尚感，使整体设计更加精致。</p>
+                        <p>尺寸适中，容量充足，可以容纳笔记本电脑、钱包、手机等日常必备物品。肩带可调节，满足不同身高用户的需求。</p>
+                        <p>精心的工艺和优质的材料确保了包包的耐用性，是您值得投资的经典单品。</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="specifications">
+                    <div class="specifications-content">
+                        <div class="spec-row">
+                            <div class="spec-label">材质:</div>
+                            <div class="spec-value">优质真皮</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">尺寸:</div>
+                            <div class="spec-value">30cm × 20cm × 15cm</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">重量:</div>
+                            <div class="spec-value">0.8kg</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">内部结构:</div>
+                            <div class="spec-value">主隔层、拉链口袋、手机口袋、卡片插槽</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">闭合方式:</div>
+                            <div class="spec-value">拉链</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">肩带长度:</div>
+                            <div class="spec-value">可调节，最长120cm</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">颜色:</div>
+                            <div class="spec-value">棕色、黑色、棕褐色</div>
+                        </div>
+                        <div class="spec-row">
+                            <div class="spec-label">保养建议:</div>
+                            <div class="spec-value">使用专用皮革护理产品，避免阳光直射和潮湿环境</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="reviews">
+                    <div class="reviews-content">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer">张女士</span>
+                                <span class="review-date">2024-03-15</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-comment">
+                                这款皮革手提包质量非常好，手感柔软，设计时尚，已经成为我日常必备的单品。容量很大，能装下所有必备物品，而且很百搭。
+                            </div>
+                        </div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer">李女士</span>
+                                <span class="review-date">2024-03-10</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="review-comment">
+                                包包的做工很精细，皮革质感很好，金色配件也很精致。唯一的小缺点是有点重，但这也是真皮包包的正常现象。总体来说非常满意。
+                            </div>
+                        </div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer">王女士</span>
+                                <span class="review-date">2024-03-05</span>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-comment">
+                                非常喜欢这款包包，颜色和图片一致，大小合适，上班和约会都能背。皮革的质量很好，相信会越用越有质感。物流也很快，包装很精美。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关产品 -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">相关产品</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20leather%20shoulder%20bag%20in%20black%20color&image_size=square" alt="皮革单肩包">
+                        <div class="product-overlay">
+                            <a href="product.html?id=2" class="view-details">查看详情</a>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>时尚黑色皮革单肩包</h3>
+                        <p class="price">¥999</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=stylish%20leather%20backpack%20in%20dark%20brown&image_size=square" alt="皮革背包">
+                        <div class="product-overlay">
+                            <a href="product.html?id=4" class="view-details">查看详情</a>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>多功能深棕色皮革背包</h3>
+                        <p class="price">¥1,199</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20tote%20bag%20in%20tan%20color&image_size=square" alt="皮革托特包">
+                        <div class="product-overlay">
+                            <a href="product.html?id=5" class="view-details">查看详情</a>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>时尚棕褐色皮革托特包</h3>
+                        <p class="price">¥1,499</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20leather%20clutch%20bag%20in%20red%20color&image_size=square" alt="皮革 clutch 包">
+                        <div class="product-overlay">
+                            <a href="product.html?id=6" class="view-details">查看详情</a>
+                            <button class="add-to-cart">加入购物车</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>优雅红色皮革 clutch 包</h3>
+                        <p class="price">¥899</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>LEATHER LUXURY 是一家专注于高端皮革制品的电商平台，致力于为客户提供优质的皮革包包和女鞋。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="category.html?type=handbags">皮革包包</a></li>
+                        <li><a href="category.html?type=sandals">女式皮革凉鞋</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换政策</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区建国路88号</li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@leatherluxury.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LEATHER LUXURY. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 商品详情页特有功能
+        function initProductPage() {
+            // 初始化图片切换
+            initImageSwitching();
+            
+            // 初始化颜色选择
+            initColorSelection();
+            
+            // 初始化尺寸选择
+            initSizeSelection();
+            
+            // 初始化数量控制
+            initQuantityControl();
+            
+            // 初始化标签页切换
+            initTabs();
+            
+            // 初始化加入购物车功能
+            initAddToCart();
+        }
+        
+        function initImageSwitching() {
+            const thumbnails = document.querySelectorAll('.thumbnail-item');
+            const mainImage = document.getElementById('mainImage');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // 移除所有缩略图的活动状态
+                    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+                    // 添加当前缩略图的活动状态
+                    this.classList.add('active');
+                    // 更新主图片
+                    const imageUrl = this.getAttribute('data-image');
+                    mainImage.src = imageUrl;
+                });
+            });
+        }
+        
+        function initColorSelection() {
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除所有颜色选项的活动状态
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    // 添加当前颜色选项的活动状态
+                    this.classList.add('active');
+                });
+            });
+        }
+        
+        function initSizeSelection() {
+            const sizeOptions = document.querySelectorAll('.size-option');
+            sizeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除所有尺寸选项的活动状态
+                    sizeOptions.forEach(opt => opt.classList.remove('active'));
+                    // 添加当前尺寸选项的活动状态
+                    this.classList.add('active');
+                });
+            });
+        }
+        
+        function initQuantityControl() {
+            const decreaseBtn = document.getElementById('decreaseBtn');
+            const increaseBtn = document.getElementById('increaseBtn');
+            const quantityInput = document.getElementById('quantityInput');
+            
+            decreaseBtn.addEventListener('click', function() {
+                let value = parseInt(quantityInput.value);
+                if (value > 1) {
+                    quantityInput.value = value - 1;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', function() {
+                let value = parseInt(quantityInput.value);
+                quantityInput.value = value + 1;
+            });
+        }
+        
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除所有标签按钮的活动状态
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // 添加当前标签按钮的活动状态
+                    this.classList.add('active');
+                    
+                    // 隐藏所有标签内容
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    // 显示当前标签内容
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        function initAddToCart() {
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            addToCartBtn.addEventListener('click', function() {
+                // 模拟加入购物车功能
+                showAddToCartMessage();
+            });
+            
+            function showAddToCartMessage() {
+                const message = document.createElement('div');
+                message.className = 'add-to-cart-message';
+                message.textContent = '已添加到购物车';
+                message.style.position = 'fixed';
+                message.style.top = '20px';
+                message.style.right = '20px';
+                message.style.backgroundColor = '#8B4513';
+                message.style.color = '#fff';
+                message.style.padding = '10px 20px';
+                message.style.borderRadius = '4px';
+                message.style.zIndex = '10000';
+                message.style.animation = 'slideIn 0.3s ease';
+                
+                document.body.appendChild(message);
+                
+                // 3秒后移除消息
+                setTimeout(() => {
+                    message.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        message.remove();
+                    }, 300);
+                }, 3000);
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            // 调用通用功能初始化
+            initAll();
+            // 调用商品详情页特有功能初始化
+            initProductPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账户管理 - 皮革制品精品店</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 账户页特有样式 */
+        .account-page {
+            padding: 60px 0;
+            background-color: #f8f8f8;
+        }
+        
+        .account-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .account-header {
+            padding: 30px;
+            background-color: #8B4513;
+            color: #fff;
+        }
+        
+        .account-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .account-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .account-content {
+            padding: 40px;
+        }
+        
+        .account-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .account-tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .account-tab:hover {
+            color: #8B4513;
+        }
+        
+        .account-tab.active {
+            color: #8B4513;
+            border-bottom-color: #8B4513;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+        
+        .form-actions {
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            padding: 12px 30px;
+            background-color: #8B4513;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6B340E;
+        }
+        
+        .form-links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .form-links a {
+            color: #8B4513;
+            text-decoration: none;
+        }
+        
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .form-links span {
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        .account-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .info-section {
+            margin-bottom: 30px;
+        }
+        
+        .info-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            width: 120px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .info-value {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .order-history {
+            margin-top: 40px;
+        }
+        
+        .order-item {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-id {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .order-date {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .order-status {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4CAF50;
+        }
+        
+        .order-details {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .order-total {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+        
+        @media (max-width: 768px) {
+            .account-content {
+                padding: 20px;
+            }
+            
+            .account-tabs {
+                flex-direction: column;
+            }
+            
+            .account-tab {
+                padding: 10px 0;
+                text-align: left;
+            }
+            
+            .account-info {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>LEATHER LUXURY</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索产品...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="account.html" class="user-icon"><i class="fas fa-user"></i> 账户</a>
+                        <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> 购物车</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <ul id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">皮革包包 <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="category.html?type=handbags">手提包</a>
+                            <a href="category.html?type=shoulder">单肩包</a>
+                            <a href="category.html?type=backpack">背包</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">女式皮革凉鞋 <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu">
+                            <a href="category.html?type=sandals">凉鞋</a>
+                            <a href="category.html?type=boots">靴子</a>
+                            <a href="category.html?type=flats">平底鞋</a>
+                        </div>
+                    </li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 账户管理页面 -->
+    <section class="account-page">
+        <div class="container">
+            <div class="account-container">
+                <div class="account-header">
+                    <h1>账户管理</h1>
+                    <p>管理您的个人信息、订单和偏好设置</p>
+                </div>
+                
+                <div class="account-content">
+                    <div class="account-tabs">
+                        <button class="account-tab active" data-tab="login">登录</button>
+                        <button class="account-tab" data-tab="register">注册</button>
+                        <button class="account-tab" data-tab="profile">个人信息</button>
+                        <button class="account-tab" data-tab="orders">订单历史</button>
+                    </div>
+                    
+                    <!-- 登录表单 -->
+                    <div class="tab-content active" id="login">
+                        <form class="login-form">
+                            <div class="form-group">
+                                <label for="email">邮箱地址</label>
+                                <input type="email" id="email" placeholder="请输入您的邮箱地址" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">密码</label>
+                                <input type="password" id="password" placeholder="请输入您的密码" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">登录</button>
+                            </div>
+                            <div class="form-links">
+                                <a href="#">忘记密码?</a>
+                                <span>|</span>
+                                <a href="#" data-tab-link="register">没有账户? 立即注册</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 注册表单 -->
+                    <div class="tab-content" id="register">
+                        <form class="register-form">
+                            <div class="form-group">
+                                <label for="register-name">姓名</label>
+                                <input type="text" id="register-name" placeholder="请输入您的姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">邮箱地址</label>
+                                <input type="email" id="register-email" placeholder="请输入您的邮箱地址" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">密码</label>
+                                <input type="password" id="register-password" placeholder="请输入您的密码" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm-password">确认密码</label>
+                                <input type="password" id="register-confirm-password" placeholder="请再次输入您的密码" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">注册</button>
+                            </div>
+                            <div class="form-links">
+                                <a href="#" data-tab-link="login">已有账户? 立即登录</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- 个人信息 -->
+                    <div class="tab-content" id="profile">
+                        <div class="account-info">
+                            <div class="info-section">
+                                <h3>个人信息</h3>
+                                <div class="info-item">
+                                    <div class="info-label">姓名:</div>
+                                    <div class="info-value">张女士</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">邮箱:</div>
+                                    <div class="info-value">zhang@example.com</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">电话:</div>
+                                    <div class="info-value">138****1234</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">注册时间:</div>
+                                    <div class="info-value">2024-01-01</div>
+                                </div>
+                                <button class="btn-primary" style="margin-top: 20px;">编辑个人信息</button>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h3>收货地址</h3>
+                                <div class="info-item">
+                                    <div class="info-label">默认地址:</div>
+                                    <div class="info-value">北京市朝阳区建国路88号 100022</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">联系人:</div>
+                                    <div class="info-value">张女士</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">电话:</div>
+                                    <div class="info-value">138****1234</div>
+                                </div>
+                                <button class="btn-primary" style="margin-top: 20px;">管理地址</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 订单历史 -->
+                    <div class="tab-content" id="orders">
+                        <div class="order-history">
+                            <h3>最近订单</h3>
+                            
+                            <!-- 订单 1 -->
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-id">订单号: #10001</div>
+                                        <div class="order-date">2024-03-15</div>
+                                    </div>
+                                    <div class="order-status">已完成</div>
+                                </div>
+                                <div class="order-details">
+                                    <p>经典棕色皮革手提包 × 1</p>
+                                    <p>时尚黑色皮革单肩包 × 1</p>
+                                </div>
+                                <div class="order-total">总计: ¥2,298</div>
+                            </div>
+                            
+                            <!-- 订单 2 -->
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-id">订单号: #10002</div>
+                                        <div class="order-date">2024-02-20</div>
+                                    </div>
+                                    <div class="order-status">已完成</div>
+                                </div>
+                                <div class="order-details">
+                                    <p>舒适棕褐色皮革凉鞋 × 1</p>
+                                </div>
+                                <div class="order-total">总计: ¥699</div>
+                            </div>
+                            
+                            <!-- 订单 3 -->
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <div>
+                                        <div class="order-id">订单号: #10003</div>
+                                        <div class="order-date">2024-01-10</div>
+                                    </div>
+                                    <div class="order-status">已完成</div>
+                                </div>
+                                <div class="order-details">
+                                    <p>多功能深棕色皮革背包 × 1</p>
+                                </div>
+                                <div class="order-total">总计: ¥1,199</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>LEATHER LUXURY 是一家专注于高端皮革制品的电商平台，致力于为客户提供优质的皮革包包和女鞋。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="category.html?type=handbags">皮革包包</a></li>
+                        <li><a href="category.html?type=sandals">女式皮革凉鞋</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">配送信息</a></li>
+                        <li><a href="#">退换政策</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区建国路88号</li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@leatherluxury.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LEATHER LUXURY. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 账户管理功能
+        function initAccountPage() {
+            // 初始化标签页切换
+            initTabs();
+            
+            // 初始化表单提交
+            initForms();
+        }
+        
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.account-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabLinks = document.querySelectorAll('[data-tab-link]');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab-link');
+                    switchTab(tabId);
+                });
+            });
+            
+            function switchTab(tabId) {
+                // 移除所有标签按钮的活动状态
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                // 添加当前标签按钮的活动状态
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                
+                // 隐藏所有标签内容
+                tabContents.forEach(content => content.classList.remove('active'));
+                // 显示当前标签内容
+                document.getElementById(tabId).classList.add('active');
+            }
+        }
+        
+        function initForms() {
+            const loginForm = document.querySelector('.login-form');
+            const registerForm = document.querySelector('.register-form');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // 模拟登录功能
+                    showMessage('登录成功！', 'success');
+                    // 切换到个人信息标签页
+                    setTimeout(() => {
+                        document.querySelector('[data-tab="profile"]').click();
+                    }, 1500);
+                });
+            }
+            
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // 模拟注册功能
+                    showMessage('注册成功！', 'success');
+                    // 切换到登录标签页
+                    setTimeout(() => {
+                        document.querySelector('[data-tab="login"]').click();
+                    }, 1500);
+                });
+            }
+        }
+        
+        function showMessage(message, type) {
+            const messageElement = document.createElement('div');
+            messageElement.className = `message ${type}`;
+            messageElement.textContent = message;
+            messageElement.style.position = 'fixed';
+            messageElement.style.top = '20px';
+            messageElement.style.right = '20px';
+            messageElement.style.padding = '10px 20px';
+            messageElement.style.borderRadius = '4px';
+            messageElement.style.zIndex = '10000';
+            messageElement.style.animation = 'slideIn 0.3s ease';
+            
+            if (type === 'success') {
+                messageElement.style.backgroundColor = '#4CAF50';
+                messageElement.style.color = '#fff';
+            } else if (type === 'error') {
+                messageElement.style.backgroundColor = '#f44336';
+                messageElement.style.color = '#fff';
+            }
+            
+            document.body.appendChild(messageElement);
+            
+            // 3秒后移除消息
+            setTimeout(() => {
+                messageElement.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    messageElement.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            // 调用通用功能初始化
+            initAll();
+            // 调用账户页特有功能初始化
+            initAccountPage();
+        });
+    </script>
+</body>
+</html>
